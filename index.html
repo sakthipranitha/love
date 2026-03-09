@@ -1,0 +1,458 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>A Special Surprise for You ❤️</title>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Outfit:wght@300;400;600&display=swap"
+        rel="stylesheet">
+    <style>
+        :root {
+            --primary: #ff4b82;
+            --secondary: #ff9a9e;
+            --accent: #fecfef;
+            --text-dark: #d10048;
+            --glass: rgba(255, 255, 255, 0.25);
+        }
+
+        body {
+            margin: 0;
+            padding: 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            background: linear-gradient(135deg, #ff758c 0%, #ff7eb3 50%, #fecfef 100%);
+            font-family: 'Outfit', sans-serif;
+            overflow: hidden;
+            color: white;
+        }
+
+        /* Animated Background */
+        .bg-elements {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 0;
+            pointer-events: none;
+        }
+
+        .orb {
+            position: absolute;
+            border-radius: 50%;
+            filter: blur(80px);
+            opacity: 0.6;
+            animation: float-bg 20s infinite alternate ease-in-out;
+        }
+
+        .orb-1 {
+            width: 500px;
+            height: 500px;
+            background: #ff4b82;
+            top: -150px;
+            right: -100px;
+        }
+
+        .orb-2 {
+            width: 400px;
+            height: 400px;
+            background: #e73c7e;
+            bottom: -100px;
+            left: -100px;
+            animation-delay: -5s;
+        }
+
+        .orb-3 {
+            width: 250px;
+            height: 250px;
+            background: #ffd1ff;
+            top: 40%;
+            left: 30%;
+            animation-delay: -10s;
+        }
+
+        @keyframes float-bg {
+            0% {
+                transform: translate(0, 0) scale(1);
+            }
+
+            100% {
+                transform: translate(50px, 100px) scale(1.2);
+            }
+        }
+
+        #main-stage {
+            position: relative;
+            z-index: 10;
+            text-align: center;
+            width: 100%;
+            max-width: 600px;
+            padding: 20px;
+        }
+
+        #start-btn {
+            padding: 20px 50px;
+            font-size: 1.8rem;
+            color: #fff;
+            background: linear-gradient(45deg, var(--primary), #ff758c);
+            border: none;
+            border-radius: 60px;
+            cursor: pointer;
+            box-shadow: 0 15px 35px rgba(255, 75, 130, 0.4);
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            font-weight: 600;
+            letter-spacing: 2px;
+            font-family: 'Dancing Script', cursive;
+        }
+
+        #start-btn:hover {
+            transform: translateY(-5px) scale(1.05);
+            box-shadow: 0 20px 45px rgba(255, 75, 130, 0.5);
+        }
+
+        #start-btn:active {
+            transform: translateY(2px);
+        }
+
+        .love-lines {
+            display: none;
+            font-size: 2.2rem;
+            font-family: 'Dancing Script', cursive;
+            color: var(--text-dark);
+            text-shadow: 0 0 15px rgba(255, 75, 130, 0.3);
+            margin-bottom: 20px;
+            min-height: 100px;
+        }
+
+        .typing-cursor {
+            display: inline-block;
+            width: 3px;
+            height: 1.2em;
+            background: var(--text-dark);
+            margin-left: 5px;
+            animation: blink 0.7s infinite;
+            vertical-align: middle;
+        }
+
+        @keyframes blink {
+            50% {
+                opacity: 0;
+            }
+        }
+
+        /* Petal Animation */
+        .petal {
+            position: fixed;
+            top: -50px;
+            pointer-events: none;
+            z-index: 1;
+            animation: fall linear forwards;
+        }
+
+        @keyframes fall {
+            to {
+                transform: translateY(110vh) rotate(540deg);
+            }
+        }
+
+        .reveal-container {
+            display: none;
+            opacity: 0;
+            transform: scale(0.8) translateY(50px);
+            transition: all 1.5s cubic-bezier(0.19, 1, 0.22, 1);
+        }
+
+        .reveal-container.show {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            opacity: 1;
+            transform: scale(1) translateY(0);
+        }
+
+        .polaroid-wrapper {
+            background: white;
+            padding: 15px 15px 60px 15px;
+            box-shadow: 0 30px 60px rgba(0, 0, 0, 0.3);
+            border-radius: 4px;
+            transform: rotate(-3deg);
+            position: relative;
+            transition: transform 0.8s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            max-width: 90vw;
+        }
+
+        .polaroid-wrapper:hover {
+            transform: rotate(0deg) scale(1.02);
+        }
+
+        .polaroid-wrapper img {
+            max-width: 100%;
+            height: auto;
+            max-height: 50vh;
+            border-radius: 2px;
+            display: block;
+            object-fit: cover;
+        }
+
+        .polaroid-wrapper::after {
+            content: "You & Me ❤️";
+            position: absolute;
+            bottom: 15px;
+            left: 0;
+            width: 100%;
+            text-align: center;
+            font-family: 'Dancing Script', cursive;
+            font-size: 1.8rem;
+            color: #333;
+        }
+
+        .final-msg {
+            margin-top: 40px;
+            font-size: 3.5rem;
+            font-family: 'Dancing Script', cursive;
+            color: var(--text-dark);
+            text-shadow: 0 0 20px rgba(255, 255, 255, 0.8);
+            opacity: 0;
+            transform: scale(0.5);
+            animation: glow 2s infinite alternate ease-in-out;
+        }
+
+        .final-msg.show {
+            animation: popIn 1s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards, glow 2s infinite alternate ease-in-out;
+        }
+
+        @keyframes popIn {
+            to {
+                opacity: 1;
+                transform: scale(1);
+            }
+        }
+
+        .post-photo-lines {
+            margin-top: 20px;
+            font-size: 1.8rem;
+            font-family: 'Dancing Script', cursive;
+            color: var(--text-dark);
+            opacity: 0;
+            transition: opacity 1s ease;
+            min-height: 80px;
+        }
+
+        @keyframes glow {
+            from {
+                text-shadow: 0 0 10px #fff, 0 0 20px #fff, 0 0 30px var(--primary);
+            }
+
+            to {
+                text-shadow: 0 0 20px #fff, 0 0 30px var(--primary), 0 0 40px var(--primary);
+            }
+        }
+
+        .heart-particle {
+            position: fixed;
+            pointer-events: none;
+            z-index: 100;
+            animation: float-particle linear forwards;
+        }
+
+        @keyframes float-particle {
+            0% {
+                transform: translateY(0) rotate(0deg);
+                opacity: 1;
+            }
+
+            100% {
+                transform: translateY(-100vh) rotate(360deg);
+                opacity: 0;
+            }
+        }
+
+        /* Sparkle effect */
+        .sparkle {
+            position: absolute;
+            width: 4px;
+            height: 4px;
+            border-radius: 50%;
+            background: white;
+            pointer-events: none;
+            animation: sparkle-anim 0.8s linear forwards;
+        }
+
+        @keyframes sparkle-anim {
+            0% {
+                transform: scale(0);
+                opacity: 1;
+            }
+
+            100% {
+                transform: scale(2);
+                opacity: 0;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="bg-elements" id="bg-elements">
+        <div class="orb orb-1"></div>
+        <div class="orb orb-2"></div>
+        <div class="orb orb-3"></div>
+    </div>
+
+    <div id="main-stage">
+        <button id="start-btn">Open My Heart</button>
+
+        <div id="love-lines-container" class="love-lines">
+            <span id="typing-text"></span><span class="typing-cursor" id="cursor"></span>
+        </div>
+
+        <div id="reveal-container" class="reveal-container">
+            <div class="polaroid-wrapper">
+                <img src="SAKTHIPRANI.jpg" alt="Us Forever">
+            </div>
+            <div id="final-msg" class="final-msg">I Love You, Pranitha 💙</div>
+            <div id="post-photo-lines" class="post-photo-lines">
+                <span id="typing-text-2"></span><span class="typing-cursor" id="cursor-2"></span>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const startBtn = document.getElementById('start-btn');
+        const linesContainer = document.getElementById('love-lines-container');
+        const typingText = document.getElementById('typing-text');
+        const cursor = document.getElementById('cursor');
+        const revealContainer = document.getElementById('reveal-container');
+        const finalMsg = document.getElementById('final-msg');
+        const typingText2 = document.getElementById('typing-text-2');
+        const postPhotoLines = document.getElementById('post-photo-lines');
+
+        const lines = [
+            "Hey Pranitha 💙",
+            "I wanted to tell you something special 🥲",
+            "Every moment with you is a dream come true 🤌",
+            "You are the one , I've been waiting for all my life 🫶",
+            "You are everything for me Pranitha 💙",
+            "Are you ready for your surprise 🫣"
+        ];
+
+        const afterLines = [
+            "I promise to hold your hand forever...🤝",
+            "From your best friend ,To your partner...✨",
+            "You make my world so much brighter...🌟",
+            "I love you more than words can say...💙",
+            "Forever yours.. ♥"
+        ];
+
+        // Start background petals immediately
+        function createPetal() {
+            const petal = document.createElement('div');
+            petal.className = 'petal';
+            const size = Math.random() * 20 + 10;
+            petal.style.width = size + 'px';
+            petal.style.height = size + 'px';
+            petal.style.left = Math.random() * 100 + 'vw';
+            petal.style.opacity = Math.random() * 0.5 + 0.5;
+
+            // Randomly cherry/rose colors
+            const colors = ['#ff4b82', '#ff9a9e', '#fecfef', '#e73c7e'];
+            petal.style.background = colors[Math.floor(Math.random() * colors.length)];
+            petal.style.borderRadius = '50% 0 50% 50%'; // Petal shape
+
+            petal.style.animationDuration = (Math.random() * 5 + 5) + 's';
+            petal.style.transform = `rotate(${Math.random() * 360}deg)`;
+
+            document.body.appendChild(petal);
+            setTimeout(() => petal.remove(), 10000);
+        }
+
+        setInterval(createPetal, 400);
+
+        startBtn.addEventListener('click', () => {
+            startBtn.style.opacity = '0';
+            startBtn.style.transform = 'scale(0.8)';
+            setTimeout(() => {
+                startBtn.style.display = 'none';
+                linesContainer.style.display = 'block';
+                playSequence();
+            }, 500);
+        });
+
+        async function typeMessage(container, text) {
+            container.textContent = '';
+            for (let char of text) {
+                container.textContent += char;
+                await new Promise(r => setTimeout(r, 60 + Math.random() * 40));
+            }
+            await new Promise(r => setTimeout(r, 2000));
+        }
+
+        async function playSequence() {
+            for (let i = 0; i < lines.length; i++) {
+                await typeMessage(typingText, lines[i]);
+                if (i < lines.length - 1) {
+                    typingText.style.opacity = '0';
+                    await new Promise(r => setTimeout(r, 500));
+                    typingText.style.opacity = '1';
+                }
+            }
+
+            linesContainer.style.display = 'none';
+            showFinalReveal();
+        }
+
+        async function showFinalReveal() {
+            revealContainer.classList.add('show');
+            setTimeout(async () => {
+                finalMsg.classList.add('show');
+                startHearts();
+
+                // Show post-photo messages
+                await new Promise(r => setTimeout(r, 2000));
+                postPhotoLines.style.opacity = '1';
+                for (let i = 0; i < afterLines.length; i++) {
+                    await typeMessage(typingText2, afterLines[i]);
+                    if (i < afterLines.length - 1) {
+                        typingText2.style.opacity = '0';
+                        await new Promise(r => setTimeout(r, 500));
+                        typingText2.style.opacity = '1';
+                    }
+                }
+            }, 1000);
+        }
+
+        function startHearts() {
+            setInterval(() => {
+                const heart = document.createElement('div');
+                heart.className = 'heart-particle';
+                const icons = ['❤️', '💖', '✨', '🌸', '💕'];
+                heart.textContent = icons[Math.floor(Math.random() * icons.length)];
+                heart.style.left = Math.random() * 100 + 'vw';
+                heart.style.top = '100vh';
+                heart.style.fontSize = (Math.random() * 20 + 20) + 'px';
+                heart.style.animationDuration = (Math.random() * 3 + 4) + 's';
+                document.body.appendChild(heart);
+                setTimeout(() => heart.remove(), 7000);
+            }, 200);
+        }
+
+        // Sparkle trail
+        document.addEventListener('mousemove', (e) => {
+            if (Math.random() > 0.7) {
+                const sparkle = document.createElement('div');
+                sparkle.className = 'sparkle';
+                sparkle.style.left = e.pageX + 'px';
+                sparkle.style.top = e.pageY + 'px';
+                document.body.appendChild(sparkle);
+                setTimeout(() => sparkle.remove(), 800);
+            }
+        });
+    </script>
+</body>
+
+</html>
